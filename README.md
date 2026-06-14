@@ -1,4 +1,4 @@
-# EBANX Take Home Assignment
+# Simple REST API Assessment
 
 Simple REST API for account balance management using in-memory storage.
 
