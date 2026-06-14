@@ -13,10 +13,10 @@ class AccountService:
         """
         self.accounts = {}
         
-    def update_balance(self, account_id, amount, type):
-        if type == 'sum':
+    def update_balance(self, account_id, amount, event_type):
+        if event_type == 'sum':
             self.accounts[account_id]['balance'] += amount 
-        elif type == 'decrease':
+        elif event_type == 'decrease':
             self.accounts[account_id]['balance'] -= amount
         
     def get_balance(self, account_id):
@@ -52,7 +52,7 @@ class AccountService:
         self.update_balance(
             account_id=account_destination,
             amount=amount,
-            type='sum'   
+            event_type='sum'   
         )
         
         return {
@@ -83,7 +83,7 @@ class AccountService:
             self.update_balance(
                 account_id=account_origin,
                 amount=amount,
-                type='decrease'   
+                event_type='decrease'   
             )
             
             return {
@@ -99,21 +99,25 @@ class AccountService:
         origin = payload['origin']
         amount = payload['amount']
         
-        #validate both origin and destination here
-        if not (origin in self.accounts and destination in self.accounts):
+        #validate origin here
+        if not origin in self.accounts:
             return 'ACCOUNT_NOT_FOUND'
+        
+        if destination not in self.accounts:
+            self.accounts[destination] = {'balance': 0}
         
         #remove from origin
         self.update_balance(
             account_id=origin,
             amount=amount,
-            type='decrease'   
+            event_type='decrease'   
         )
+        
         #add on destination
         self.update_balance(
             account_id=destination,
             amount=amount,
-            type='sum'   
+            event_type='sum'   
         )
         
         return {
