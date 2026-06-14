@@ -7,17 +7,21 @@ service = AccountService()
 @api.route("/reset", methods=['POST'])
 def reset():
     service.reset()
-    return "", 200
+    return "OK", 200
 
 @api.route("/event", methods=['POST'])
 def event_controller():
     payload = request.get_json()
     result = service.handle_event(payload)
     
-    if result is None:
+    if result == 'EVENT_TYPE_ERROR':
         return jsonify({'message': 'Event type unknown'}), 400
+    elif result == 'ACCOUNT_NOT_FOUND':
+        return 0, 404
+    elif result == 'BALANCE_AMOUNT_ERROR':
+        return 'Not enough funds!', 400
     
-    return jsonify({'destination': result}), 200
+    return result, 201
 
 @api.route("/balance", methods=['GET'])
 def balance_controller(data=None):
