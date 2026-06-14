@@ -17,9 +17,9 @@ def event_controller():
     if result == 'EVENT_TYPE_ERROR':
         return jsonify({'message': 'Event type unknown'}), 400
     elif result == 'ACCOUNT_NOT_FOUND':
-        return 0, 404
+        return '0', 404
     elif result == 'BALANCE_AMOUNT_ERROR':
-        return 'Not enough funds!', 400
+        return '0', 400
     
     return result, 201
 
@@ -30,10 +30,6 @@ def balance_controller(data=None):
     balance = service.get_balance(data)
     
     if balance is not None:
-        response = balance
-        status_code = 200
+        return str(balance), 200
     else:
-        response = None
-        status_code = 404
-    
-    return jsonify({'balance': response}), status_code
+        return '0', 404

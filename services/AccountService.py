@@ -87,8 +87,10 @@ class AccountService:
             )
             
             return {
-                'id': account_origin,
-                'balance': self.get_balance(account_origin)
+                'origin': {
+                    'id': account_origin,
+                    'balance': self.get_balance(account_origin)
+                }
             }
 
     def transfer(self, payload):
